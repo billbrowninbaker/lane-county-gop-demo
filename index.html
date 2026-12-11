@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Lane County Republicans · Demo by Baker County AI</title>
+<meta name="description" content="A working demo for the Lane County Republican Central Committee: every precinct and open PCP seat, officer tools, events with RSVP, and post-once publishing.">
+<meta property="og:title" content="Lane County Republicans · a demo built for your committee">
+<meta property="og:description" content="1,118 precinct seats, 1,000 open. See every precinct, who serves it, and how the officers' tools work.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&family=Libre+Franklin:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --red:#C8102E; --red-dk:#a50d26; --navy:#0A2540; --navy2:#1B365D; --ink:#1d2433; --muted:#4a5468;
+  --paper:#f7f4ef; --white:#fff; --line:#dcd6cc; --soft:#efe9df; --sage:#e7efe6; --sage-ink:#2f5a35; --rose:#f6dfe2;
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Libre Franklin", "Segoe UI", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--sans)}
+a{color:var(--navy2)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{color:var(--red);font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .5em}
+.btn{display:inline-flex;align-items:center;gap:.4em;font:700 1rem var(--sans);padding:.7em 1.2em;border-radius:4px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red-dk)}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.btn.sm{font-size:.9rem;padding:.45em .85em}
+.pill{border-radius:999px}
+.sample{display:inline-block;background:#fff4c2;color:#5a4500;border:1px solid #d8b93c;font:700 .7rem var(--sans);letter-spacing:.08em;padding:.15em .5em;border-radius:3px;vertical-align:middle;text-transform:uppercase}
+
+/* demo banner: in the markup on purpose */
+#demo-banner{background:#fff4c2;color:#3d2f00;border-bottom:2px solid #d8b93c;font-size:.92rem;padding:.6em 0}
+#demo-banner .wrap{display:flex;gap:.8em;align-items:center;flex-wrap:wrap}
+#demo-banner b{color:#000}
+
+header.site{background:var(--white);border-bottom:2px solid var(--navy);position:sticky;top:0;z-index:20}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand small{display:block;color:var(--red);font:800 .72rem var(--sans);letter-spacing:.12em}
+.brand span{font:800 1.6rem var(--serif);color:var(--navy);line-height:1}
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.tools .icon{width:34px;height:34px;display:grid;place-items:center;color:var(--navy);text-decoration:none;font-weight:800}
+nav.main{max-width:1080px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto}
+nav.main a{white-space:nowrap;text-decoration:none;color:var(--navy);font-weight:700;font-size:.95rem;padding:.55em .7em;border-bottom:4px solid transparent}
+nav.main a.on{color:var(--red);border-color:var(--red)}
+
+.hero{background:linear-gradient(115deg,#0A2540 0%,#16365e 55%,#24486f 100%);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px);pointer-events:none}
+.hero h1{color:#fff;max-width:720px}
+.hero p{max-width:640px;font-size:1.15rem;opacity:1}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--white);border:1px solid var(--line);border-top:4px solid var(--red);margin-top:-36px;position:relative;z-index:2}
+.stats div{padding:18px 20px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font:800 2.1rem var(--serif);color:var(--navy)}
+.stats b.red{color:var(--red)}
+.stats span{font-size:.92rem;color:var(--muted)}
+
+section{padding:44px 0}
+.card{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:22px}
+.card.top{border-top:4px solid var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.meta{color:var(--muted);font-size:.9rem;font-style:italic}
+.arrow{font-weight:600}
+.note{background:var(--sage);color:var(--sage-ink);border-left:4px solid var(--sage-ink);padding:12px 16px;border-radius:3px;font-size:.95rem}
+
+/* PCP */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.filters input{font:1rem var(--sans);padding:.6em .8em;border:2px solid var(--navy);border-radius:4px;width:220px}
+.filters .btn.on{background:var(--navy);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pc{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--red);padding:16px 18px;border-radius:3px}
+.pc.full{border-top-color:var(--navy2)}
+.pc h3{font-size:1.15rem;margin:0}
+.pc .num{color:var(--red);font:800 .74rem var(--sans);letter-spacing:.1em}
+.bar{height:8px;background:var(--rose);border-radius:4px;margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy2)}
+.pc ul{list-style:none;margin:8px 0;padding:0}
+.pc li{padding:5px 0;border-bottom:1px dotted var(--line);font-weight:600;color:var(--navy2)}
+.pc li .ap{color:var(--red)}
+.pc .none{background:var(--rose);color:#7a1020;font-weight:700;padding:8px 10px;border-radius:3px;margin:8px 0;font-size:.95rem}
+.pc .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.88rem;color:var(--muted)}
+
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--line);background:var(--white)}
+.cal .dow{font:700 .72rem var(--sans);letter-spacing:.08em;padding:6px;border-bottom:2px solid var(--line);color:var(--muted)}
+.cal .d{min-height:92px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;font-weight:700;font-size:.85rem}
+.cal .d.x{background:var(--soft)}
+.cal .ev{display:block;margin-top:4px;background:var(--navy);color:#fff;font:600 .78rem/1.25 var(--sans);padding:4px 6px;border-radius:3px;cursor:pointer;border:0;text-align:left;width:100%}
+.cal .ev.red{background:var(--red)}
+
+/* officers */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--navy);margin-bottom:18px}
+.tabs button{font:700 .95rem var(--sans);border:0;background:none;padding:.7em 1em;cursor:pointer;color:var(--navy);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--red);border-color:var(--red)}
+table{border-collapse:collapse;width:100%;background:var(--white)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;font-size:.95rem}
+th{background:var(--soft);font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+input.f,textarea.f,select.f{width:100%;font:1rem var(--sans);padding:.6em .7em;border:2px solid #9aa3b5;border-radius:4px;background:#fff}
+textarea.f{min-height:110px}
+.checks{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.checks label{font-weight:600}
+.ok{background:#e4f2e6;border:2px solid #2f6b3d;color:#1f4a29;padding:14px 16px;border-radius:4px;font-weight:600}
+.preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.preview .card{font-size:.9rem}
+
+footer{background:var(--navy);color:#fff;padding:36px 0;margin-top:30px;font-size:.95rem}
+footer a{color:#fff}
+.paidfor{border:2px solid #fff;display:inline-block;padding:6px 12px;margin:8px 0;font-weight:700}
+
+/* GOPpy */
+#ask{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--red);color:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25);font:800 1rem var(--sans);padding:.8em 1.2em;border-radius:999px;cursor:pointer}
+#chat{position:fixed;right:18px;bottom:80px;z-index:41;width:min(380px,calc(100vw - 36px));background:#fff;border:2px solid var(--navy);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none;flex-direction:column;max-height:70vh}
+#chat.open{display:flex}
+#chat header{background:var(--navy);color:#fff;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
+#chat header button{background:none;border:0;color:#fff;font-size:1.2rem;cursor:pointer}
+#log{padding:12px;overflow:auto;flex:1;font-size:.95rem}
+#log p{margin:0 0 10px;padding:8px 10px;border-radius:6px;background:var(--soft)}
+#log p.me{background:var(--navy2);color:#fff;margin-left:30px}
+#chat form{display:flex;border-top:1px solid var(--line)}
+#chat input{flex:1;border:0;padding:12px;font:1rem var(--sans)}
+#chat form button{border:0;background:var(--red);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 10px}
+.chips button{font:600 .8rem var(--sans);border:1px solid var(--navy2);background:#fff;color:var(--navy2);border-radius:999px;padding:4px 10px;cursor:pointer}
+
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(10,37,64,.55);display:none;place-items:center;z-index:60;padding:20px}
+#modal.open{display:grid}
+#modal .box{background:#fff;max-width:520px;width:100%;border-radius:6px;padding:24px;border-top:5px solid var(--red)}
+
+.page{display:none}
+.page.on{display:block}
+@media (max-width:860px){
+  .grid3,.pgrid,.preview{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(2){border-right:0}
+  .stats div{border-bottom:1px solid var(--line)}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .grid2,.grid3,.pgrid,.preview{grid-template-columns:1fr}
+  .hdr{flex-wrap:wrap}
+  .tools .hide-sm{display:none}
+  .cal .d{min-height:64px;font-size:.75rem;padding:3px}
+  .cal .ev{font-size:.66rem;padding:2px 3px}
+}
+</style>
+</head>
+<body>
+
+<div id="demo-banner"><div class="wrap">
+  <span><b>DEMO.</b> Built by Baker County AI for the Lane County Republican Central Committee to show what its site could do. <b>This is not the committee's website.</b> Anything marked <span class="sample">Sample</span> is a placeholder, and nothing on this page sends or charges anything.</span>
+</div></div>
+
+<header class="site">
+  <div class="hdr">
+    <a class="brand" href="#home" aria-label="Lane County Republicans, home">
+      <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="25" fill="#fff" stroke="#C8102E" stroke-width="3"/><circle cx="27" cy="27" r="18" fill="#C8102E"/><path d="M27 15l3.2 7.3 7.9.7-6 5.2 1.8 7.8L27 32l-6.9 4 1.8-7.8-6-5.2 7.9-.7z" fill="#fff"/></svg>
+      <div><small>LANE COUNTY</small><span>Republicans</span></div>
+    </a>
+    <div class="tools">
+      <button class="btn sm pill" onclick="go('officers','post')">Post</button>
+      <button class="btn sm pill" style="background:var(--navy);color:#fff" onclick="go('officers')" id="signbtn">Officer sign-in</button>
+      <a class="icon hide-sm" href="https://x.com/LaneOregon" target="_blank" rel="noopener" title="X (@LaneOregon)" aria-label="X">𝕏</a>
+      <button class="btn sm red" onclick="donate()">Donate</button>
+    </div>
+  </div>
+  <nav class="main" id="nav">
+    <a href="#home" data-p="home">Home</a>
+    <a href="#about" data-p="about">About &amp; Officers</a>
+    <a href="#calendar" data-p="calendar">Calendar</a>
+    <a href="#involved" data-p="involved">Get Involved</a>
+    <a href="#pcp" data-p="pcp">Your Precinct Person</a>
+    <a href="#news" data-p="news">News</a>
+    <a href="#contact" data-p="contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="page" id="p-home">
+  <div class="hero"><div class="wrap">
+    <p class="eyebrow" style="color:#ffb3bf">Lane County Republican Central Committee</p>
+    <h1>Lane County has 1,118 Republican precinct seats. 1,000 of them are empty.</h1>
+    <p>Find your precinct, see who already serves it, and fill an open seat. It takes one form.</p>
+    <div class="row">
+      <a class="btn red" href="#pcp">Find your precinct</a>
+      <a class="btn ghost" href="#involved">Become a precinct committee person</a>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="stats">
+      <div><b>1,118</b><span>Republican PCP seats in Lane County</span></div>
+      <div><b>118</b><span>filled (95 elected in May, 23 appointed since)</span></div>
+      <div><b class="red">1,000</b><span>open seats</span></div>
+      <div><b class="red">19 of 66</b><span>precincts with no PCP at all</span></div>
+    </div>
+    <p class="meta" style="margin-top:8px">Source: Lane County Clerk, Precinct Committee Person Report DP-012, Republican, November 30, 2026. On the live site this refreshes from the county's report, so nobody types it in.</p>
+  </div>
+
+  <section><div class="wrap grid2">
+    <div class="card top">
+      <p class="eyebrow">Next meeting</p>
+      <h3>Central Committee meeting</h3>
+      <p><b>Saturday, January 16, 2027</b><br>Credentialing 10:00 AM · Meeting 10:30 AM to noon<br>Veterans Memorial Building, 1626 Willamette St, Eugene</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn red sm" onclick="rsvp('cc0116')">RSVP</button>
+        <button class="btn sm" onclick="ics('cc0116')">Add to my calendar</button>
+      </div>
+    </div>
+    <div class="card top">
+      <p class="eyebrow">From the Chair <span class="sample">Sample</span></p>
+      <h3>A message to members</h3>
+      <p>The Chair's note to members goes here. She writes it once, signed in on her phone, and it shows up here, on the committee's Facebook and X, and in every PCP's email.</p>
+      <a class="arrow" href="#officers" onclick="go('officers','post');return false">See how posting works →</a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow">Get involved</p>
+    <div class="grid2">
+      <div class="card"><h3>Fill an open precinct seat</h3><p>Precinct committee people are the party's neighbor-level volunteers, and they vote at Central Committee meetings. Lane County has 1,000 open seats.</p><a href="#involved">What the job involves →</a></div>
+      <div class="card"><h3>Who represents my precinct?</h3><p>All 66 precincts on one page: who serves each one, and how many seats are still open.</p><a href="#pcp">Your precinct person →</a></div>
+      <div class="card"><h3>Donate</h3><p>Contributions go through the committee's own Anedot page, the one it uses today.</p><a href="#" onclick="donate();return false">Go to the Donate page →</a></div>
+      <div class="card"><h3>Check your registration</h3><p>Two minutes on the Secretary of State's site tells you your status, your party and your precinct number.</p><a href="https://sos.oregon.gov/voting/Pages/myvote.aspx" target="_blank" rel="noopener">Check your registration →</a></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <p class="eyebrow">News</p>
+    <div class="grid3" id="home-news"></div>
+  </div></section>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="p-about"><section><div class="wrap">
+  <p class="eyebrow">About &amp; Officers</p>
+  <h1>Who runs the committee</h1>
+  <p style="max-width:760px">The Lane County Republican Central Committee is made up of its elected and appointed precinct committee people. They elect the officers below. <span class="sample">Sample</span> The committee's own description and platform go here.</p>
+  <div class="note" style="margin:18px 0">Each officer signs in and keeps their own card current. When the committee elects someone new, the new officer gets the sign-in and the old one loses it. Nobody waits on a webmaster.</div>
+  <div class="grid3" id="officers-grid"></div>
+  <p class="meta" style="margin-top:14px">Names as listed on lanecountygop.org's Contact page in December 2026. They may predate the November organizational meeting; on the live site the officers confirm them.</p>
+  <div class="card" style="margin-top:22px">
+    <h3>Bylaws and records</h3>
+    <p>Bylaws, approved minutes and treasurer's reports, each one a working link, dated, and kept in one place. <span class="sample">Sample</span></p>
+    <table><tr><th>Document</th><th>Date</th><th></th></tr>
+      <tr><td>Bylaws (current)</td><td>—</td><td><a href="#" onclick="demoNote('The committee uploads its bylaws once, and this link always opens the current version.');return false">Open</a></td></tr>
+      <tr><td>Minutes, Central Committee</td><td>Nov 2026</td><td><a href="#" onclick="go('officers','minutes');return false">See how minutes are kept</a></td></tr>
+      <tr><td>Treasurer's report</td><td>Nov 2026</td><td><a href="#" onclick="go('officers','treasurer');return false">See the treasurer's books</a></td></tr>
+    </table>
+  </div>
+</div></section></div>
+
+<!-- CALENDAR -->
+<div class="page" id="p-calendar"><section><div class="wrap">
+  <p class="eyebrow">Calendar</p>
+  <h1>When and where the committee meets</h1>
+  <div class="calhead">
+    <button class="btn sm" onclick="calMove(-1)" aria-label="Previous month">←</button>
+    <h3 id="calTitle" style="margin:0"></h3>
+    <button class="btn sm" onclick="calMove(1)" aria-label="Next month">→</button>
+  </div>
+  <div class="cal" id="cal"></div>
+  <p class="meta">Executive Committee dates are placed on the 2nd Thursday, which the committee's site says is usual. The January 16 Central Committee meeting is from the committee's own site. Click any event to RSVP or add it to your phone's calendar.</p>
+</div></section></div>
+
+<!-- GET INVOLVED -->
+<div class="page" id="p-involved"><section><div class="wrap">
+  <p class="eyebrow">Get involved</p>
+  <h1>Become a precinct committee person</h1>
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <div class="card" style="margin-bottom:14px"><h3>1. Find your precinct number</h3><p>It's on your voter record. <a href="https://sos.oregon.gov/voting/Pages/myvote.aspx" target="_blank" rel="noopener">Look it up on the Secretary of State's site →</a></p></div>
+      <div class="card" style="margin-bottom:14px"><h3>2. Fill out one form</h3><p>One application, the current one. No choosing between a 2019 form and a 2026 form.</p></div>
+      <div class="card" style="margin-bottom:14px"><h3>3. Get an answer</h3><p>You get a confirmation email right away. The PCP Chair is told the same minute, and your application shows on the officers' roster until it's approved.</p></div>
+      <div class="card"><h3>What the job involves</h3><p><span class="sample">Sample</span> The committee's own description of PCP duties goes here, with its handbooks linked below it.</p></div>
+    </div>
+    <div class="card top" id="applybox">
+      <h3>Apply for an open seat</h3>
+      <form onsubmit="applyPCP(event)">
+        <label class="f" for="a-name">Your name</label><input class="f" id="a-name" required>
+        <label class="f" for="a-email">Email</label><input class="f" id="a-email" type="email" required>
+        <label class="f" for="a-phone">Phone (optional)</label><input class="f" id="a-phone">
+        <label class="f" for="a-pct">Precinct number</label>
+        <select class="f" id="a-pct" required></select>
+        <p class="meta" id="a-open"></p>
+        <label class="f"><input type="checkbox" required> I'm a registered Republican in Lane County.</label>
+        <p><button class="btn red">Send my application</button></p>
+        <p class="meta">Demo: nothing is sent.</p>
+      </form>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- PCP -->
+<div class="page" id="p-pcp"><section><div class="wrap">
+  <p class="eyebrow">Get involved</p>
+  <h1>Your precinct committee person</h1>
+  <p style="max-width:760px">Lane County's Republican precinct committee people, by precinct. A <span style="color:var(--red);font-weight:800">*</span> marks someone the committee appointed after the May election.</p>
+  <div class="filters">
+    <input id="q" placeholder="Precinct number, or a name" oninput="drawPCP()" aria-label="Search precincts">
+    <button class="btn sm on" data-f="all" onclick="setF(this)">All 66</button>
+    <button class="btn sm" data-f="none" onclick="setF(this)">No PCP yet (19)</button>
+    <button class="btn sm" data-f="open" onclick="setF(this)">Most open seats</button>
+  </div>
+  <p class="meta" id="pcpCount"></p>
+  <div class="pgrid" id="pgrid"></div>
+  <div class="note" style="margin-top:20px">On the Baker County site this page also draws every precinct on a map, shaded where seats are open. Lane's 66 precincts would be drawn from the county's precinct file. The names and seat counts here come from the county clerk's November 30, 2026 report; voter ID numbers are left off.</div>
+</div></section></div>
+
+<!-- NEWS -->
+<div class="page" id="p-news"><section><div class="wrap">
+  <p class="eyebrow">News</p>
+  <h1>News from the committee</h1>
+  <div class="grid3" id="news-all"></div>
+</div></section></div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact"><section><div class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h1>Reach the committee</h1>
+  <div class="grid2">
+    <div class="card">
+      <h3>Party office</h3>
+      <p>35817 Highway 58, Pleasant Hill<br>Mail: P.O. Box 757, Pleasant Hill, OR 97455<br>Phone: <a href="tel:+14582158218">458-215-8218</a></p>
+      <p><b>Office hours:</b> <span class="sample">Sample</span> one set of hours, entered once by an officer, and shown the same everywhere.</p>
+      <h3 style="margin-top:18px">Chair</h3>
+      <p>Cindy Forsythe · <a href="mailto:Chair@LaneCountyGop.org">Chair@LaneCountyGop.org</a></p>
+    </div>
+    <div class="card top">
+      <h3>Send a message</h3>
+      <form onsubmit="event.preventDefault();this.outerHTML='<p class=ok>Thanks. On the live site this goes to the officer who handles that topic and you get a copy. (Demo: nothing was sent.)</p>'">
+        <label class="f" for="c-n">Name</label><input class="f" id="c-n" required>
+        <label class="f" for="c-e">Email</label><input class="f" id="c-e" type="email" required>
+        <label class="f" for="c-t">Topic</label>
+        <select class="f" id="c-t"><option>Becoming a PCP</option><option>Events</option><option>Donations</option><option>Something else</option></select>
+        <label class="f" for="c-m">Message</label><textarea class="f" id="c-m" required></textarea>
+        <p><button class="btn red">Send</button></p>
+      </form>
+    </div>
+  </div>
+</div></section></div>
+
+<!-- OFFICERS -->
+<div class="page" id="p-officers"><section><div class="wrap">
+  <p class="eyebrow">Officers only</p>
+  <h1>The officers' desk</h1>
+  <div id="signin" class="card top" style="max-width:560px">
+    <h3>Sign in with your email</h3>
+    <p>No passwords. Officers type their email and tap the link that arrives. Sign-in follows the office, so when the committee elects someone new, the sign-in goes with the job.</p>
+    <label class="f" for="s-role">Sign in as (demo)</label>
+    <select class="f" id="s-role">
+      <option>Chair</option><option>Secretary</option><option>Treasurer</option><option>PCP Chair</option><option>Vice Chair</option>
+    </select>
+    <p style="margin-top:14px"><button class="btn red" onclick="signIn()">Send me a sign-in link</button></p>
+    <p class="meta">Demo: you're signed in straight away, and nothing is emailed.</p>
+  </div>
+  <div id="desk" style="display:none">
+    <p id="who" class="note"></p>
+    <div class="tabs" id="tabs">
+      <button data-t="post">Post once</button>
+      <button data-t="roster">PCP roster</button>
+      <button data-t="minutes">Secretary: meeting</button>
+      <button data-t="treasurer">Treasurer</button>
+    </div>
+
+    <div class="tab" id="t-post">
+      <h2>Write it once, it goes everywhere</h2>
+      <p>Today an announcement gets typed into the website, then Facebook, then X, then an email. Here it's written once.</p>
+      <label class="f" for="pt">Headline</label><input class="f" id="pt" value="Central Committee meets January 16 in Eugene" oninput="prev()">
+      <label class="f" for="pb">Message</label><textarea class="f" id="pb" oninput="prev()">Credentialing opens at 10:00 and the meeting starts at 10:30 at the Veterans Memorial Building, 1626 Willamette St. PCPs, please RSVP so we know how many to expect.</textarea>
+      <div class="checks">
+        <label><input type="checkbox" checked> Website news</label>
+        <label><input type="checkbox" checked> Facebook</label>
+        <label><input type="checkbox" checked> X (@LaneOregon)</label>
+        <label><input type="checkbox" checked> Email all 118 PCPs</label>
+        <label><input type="checkbox"> Phone notification</label>
+      </div>
+      <div class="preview" id="preview"></div>
+      <p style="margin-top:14px"><button class="btn red" onclick="this.outerHTML='<p class=ok>Posted to the website, Facebook and X, and emailed to 118 PCPs. (Demo: nothing was posted.)</p>'">Publish</button></p>
+    </div>
+
+    <div class="tab" id="t-roster">
+      <h2>PCP roster</h2>
+      <p>The PCP Chair's working list. Applications land here, appointments are recorded with the date, and the public precinct page updates by itself.</p>
+      <div class="grid3" style="margin-bottom:16px">
+        <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--red)">1,000</b><br>open seats</div>
+        <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--navy)">23</b><br>appointed since May</div>
+        <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--navy)">2</b><br>applications waiting <span class="sample">Sample</span></div>
+      </div>
+      <table>
+        <tr><th>Applicant</th><th>Precinct</th><th>Open seats there</th><th>Received</th><th></th></tr>
+        <tr><td>Sample Applicant <span class="sample">Sample</span></td><td>1450</td><td class="n">29</td><td>Dec 9</td><td><button class="btn sm" onclick="appoint(this)">Appoint</button></td></tr>
+        <tr><td>Sample Applicant <span class="sample">Sample</span></td><td>1126</td><td class="n">22</td><td>Dec 10</td><td><button class="btn sm" onclick="appoint(this)">Appoint</button></td></tr>
+      </table>
+      <h3 style="margin-top:22px">Where to recruit first</h3>
+      <p>The precincts with the most open seats:</p>
+      <table id="recruit"></table>
+    </div>
+
+    <div class="tab" id="t-minutes">
+      <h2>January 16 Central Committee meeting</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>Agenda <span class="sample">Sample</span></h3>
+          <ol><li>Call to order, credentials report</li><li>Approve minutes of the last meeting</li><li>Treasurer's report</li><li>PCP appointments</li><li>Old business</li><li>New business</li></ol>
+          <p><button class="btn sm" onclick="demoNote('The agenda is posted to members and the calendar entry with one tap.')">Send to members</button></p>
+        </div>
+        <div class="card">
+          <h3>Check-in</h3>
+          <p>At the door, PCPs check in on a phone or tablet. The quorum count and the attendance record build themselves.</p>
+          <p id="quorum" style="font-weight:700"></p>
+          <div id="checkin" style="max-height:260px;overflow:auto"></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Minutes</h3>
+        <p>The Secretary writes the minutes here, or photographs the sign-in sheet and handwritten notes. Once approved, they're posted under About &amp; Officers with the date.</p>
+        <textarea class="f" placeholder="Minutes of the January 16, 2027 Central Committee meeting…"></textarea>
+      </div>
+    </div>
+
+    <div class="tab" id="t-treasurer">
+      <h2>Treasurer's books <span class="sample">Sample numbers</span></h2>
+      <p>Money in and money out, each with a date and a category, a running balance, and a report the Treasurer can print for the meeting. Contributions are tracked by donor against Oregon's limits starting in 2027. This is the rule as written; confirm the details with the Secretary of State.</p>
+      <table>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th class="n">In</th><th class="n">Out</th><th class="n">Balance</th></tr>
+        <tr><td>Nov 1</td><td>Opening balance</td><td></td><td></td><td></td><td class="n">$1,000.00</td></tr>
+        <tr><td>Nov 6</td><td>Anedot contributions (3)</td><td>Contributions</td><td class="n">$150.00</td><td></td><td class="n">$1,150.00</td></tr>
+        <tr><td>Nov 14</td><td>Office rent</td><td>Rent</td><td></td><td class="n">$400.00</td><td class="n">$750.00</td></tr>
+        <tr><td>Nov 21</td><td>Meeting room</td><td>Meetings</td><td></td><td class="n">$100.00</td><td class="n">$650.00</td></tr>
+      </table>
+      <p class="meta">These are made-up round numbers. The committee's real books never go into a demo.</p>
+    </div>
+  </div>
+</div></section></div>
+
+</main>
+
+<footer><div class="wrap">
+  <div class="grid2">
+    <div>
+      <b style="font:800 1.3rem var(--serif)">Lane County Republicans</b><br>
+      P.O. Box 757, Pleasant Hill, OR 97455 · 458-215-8218<br>
+      <span class="paidfor">Paid for by the Lane County Republican Central Committee</span><br>
+      <span style="font-size:.88rem">Oregon requires that "paid for by" line on committee communications. The live site prints it on every page, the Donate page included. Confirm the exact wording with your treasurer.</span>
+    </div>
+    <div>
+      <p><b>Demo</b> built for Cindy Forsythe, Chair, December 2026.<br>Website by Baker County AI, a d/b/a of Kriisko Studios. The same system runs the Baker County Republican Central Committee's site.</p>
+    </div>
+  </div>
+</div></footer>
+
+<button id="ask" onclick="toggleChat()">? Ask GOPpy</button>
+<div id="chat" role="dialog" aria-label="Ask GOPpy">
+  <header><span>Ask GOPpy</span><button onclick="toggleChat()" aria-label="Close">×</button></header>
+  <div id="log"><p>Hi, I'm GOPpy, the committee's assistant. Ask me about meetings, precincts, or becoming a PCP. On the live site I answer from the committee's own pages.</p></div>
+  <div class="chips">
+    <button onclick="ask('When is the next meeting?')">Next meeting</button>
+    <button onclick="ask('Who is my PCP in precinct 1450?')">Precinct 1450</button>
+    <button onclick="ask('How do I become a PCP?')">Become a PCP</button>
+    <button onclick="ask('Which precincts have no PCP?')">Empty precincts</button>
+  </div>
+  <form onsubmit="event.preventDefault();ask(this.q.value);this.q.value=''"><input name="q" placeholder="Type a question" aria-label="Your question"><button>Ask</button></form>
+</div>
+
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="box"><div id="mbody"></div><p style="margin-top:16px"><button class="btn red" onclick="closeModal()">OK</button></p></div></div>
+
+<script>
+const PCP = [{"p":"1120","seats":11,"people":[{"n":"Dustin James Saukko","how":"A","d":"8/20/2026"},{"n":"Diane Mecartea","how":"E","d":"6/23/2026"}]},{"p":"1122","seats":22,"people":[{"n":"Susana (Susy) Aguilar Rice","how":"E","d":"6/23/2026"},{"n":"Dale Offet","how":"E","d":"6/23/2026"}]},{"p":"1124","seats":6,"people":[]},{"p":"1126","seats":22,"people":[]},{"p":"1230","seats":25,"people":[{"n":"Diane S Thurlow","how":"E","d":"6/23/2026"}]},{"p":"1232","seats":26,"people":[{"n":"Annetta Faye Forrer","how":"A","d":"10/22/2026"},{"n":"Monique DeSpain","how":"E","d":"6/23/2026"}]},{"p":"1234","seats":16,"people":[]},{"p":"1340","seats":28,"people":[{"n":"Stephen L Riley","how":"E","d":"6/23/2026"},{"n":"Joan M Medina","how":"E","d":"6/23/2026"}]},{"p":"1342","seats":6,"people":[]},{"p":"1450","seats":30,"people":[{"n":"Jay Jones","how":"E","d":"6/23/2026"}]},{"p":"1452","seats":22,"people":[]},{"p":"1454","seats":10,"people":[]},{"p":"1560","seats":10,"people":[{"n":"Jack D Huff","how":"A","d":"7/9/2026"},{"n":"Natalie Crowder","how":"E","d":"6/23/2026"}]},{"p":"1562","seats":29,"people":[{"n":"Julia K Frederick","how":"E","d":"6/23/2026"},{"n":"Gail Lang","how":"E","d":"6/23/2026"},{"n":"Don Epperson","how":"E","d":"6/23/2026"},{"n":"Jeff Lang","how":"E","d":"6/23/2026"},{"n":"Galand Eugene Haas","how":"E","d":"6/23/2026"}]},{"p":"1564","seats":32,"people":[{"n":"Marilyn Lockman","how":"E","d":"6/23/2026"},{"n":"Joan Elaine Stotts","how":"A","d":"10/22/2026"},{"n":"Edward Witzke","how":"E","d":"6/23/2026"},{"n":"Judy Witzke","how":"E","d":"6/23/2026"},{"n":"MJ Gordon","how":"E","d":"6/23/2026"},{"n":"Don Gordon","how":"E","d":"6/23/2026"}]},{"p":"1670","seats":36,"people":[{"n":"Evelyn Denice Searcy","how":"A","d":"8/20/2026"},{"n":"DeeAnn Montgomery","how":"E","d":"6/23/2026"},{"n":"Gary Dean Malone","how":"A","d":"8/20/2026"}]},{"p":"1672","seats":28,"people":[{"n":"Leena M Earnest","how":"E","d":"6/23/2026"}]},{"p":"1780","seats":11,"people":[{"n":"Janice L Burton","how":"E","d":"6/23/2026"},{"n":"Kevin T Burton","how":"E","d":"6/23/2026"}]},{"p":"1782","seats":10,"people":[]},{"p":"1784","seats":22,"people":[{"n":"Jonathan T Abrahamsen","how":"E","d":"6/23/2026"}]},{"p":"1786","seats":13,"people":[]},{"p":"1890","seats":19,"people":[{"n":"Peter Mead","how":"E","d":"6/23/2026"}]},{"p":"1892","seats":28,"people":[{"n":"Sylivia Ryan","how":"E","d":"6/23/2026"},{"n":"Jacob Daniel Pelroy","how":"A","d":"7/9/2026"}]},{"p":"1894","seats":17,"people":[]},{"p":"2122","seats":26,"people":[{"n":"Donna McCown","how":"E","d":"6/23/2026"},{"n":"Derek French","how":"E","d":"6/23/2026"}]},{"p":"2238","seats":26,"people":[{"n":"Sharon Stutzman","how":"E","d":"6/23/2026"},{"n":"Steven Sturman","how":"E","d":"6/23/2026"},{"n":"Paul Metzler","how":"A","d":"7/9/2026"},{"n":"William A Lioio","how":"E","d":"6/23/2026"},{"n":"Jose Jr Barrera","how":"E","d":"6/23/2026"},{"n":"Melissa Sturman","how":"E","d":"6/23/2026"},{"n":"Glenn Stutzman","how":"E","d":"6/23/2026"}]},{"p":"2340","seats":31,"people":[{"n":"Troy Garcia","how":"E","d":"6/23/2026"},{"n":"Dustin Andrew Smith","how":"A","d":"8/20/2026"},{"n":"Darlene Raish","how":"E","d":"6/23/2026"},{"n":"Hilliard Gastfriend","how":"E","d":"6/23/2026"}]},{"p":"2456","seats":28,"people":[{"n":"Donald D Sacrison","how":"E","d":"6/23/2026"}]},{"p":"2562","seats":33,"people":[{"n":"Darlynn Wilson","how":"E","d":"6/23/2026"},{"n":"Dawn Bryson","how":"E","d":"6/23/2026"},{"n":"Neil Wilson","how":"E","d":"6/23/2026"}]},{"p":"2676","seats":32,"people":[{"n":"Debbie Bosche","how":"E","d":"6/23/2026"},{"n":"Ruth E Linoz","how":"A","d":"10/22/2026"},{"n":"Steven Schmunk","how":"E","d":"6/23/2026"}]},{"p":"4200","seats":5,"people":[{"n":"Jordan Madison Lorig","how":"A","d":"10/22/2026"}]},{"p":"4300","seats":30,"people":[{"n":"Christopher Wagner","how":"E","d":"6/23/2026"},{"n":"Dan Leman","how":"E","d":"6/23/2026"},{"n":"Dale F Gangl","how":"E","d":"6/23/2026"}]},{"p":"4400","seats":17,"people":[{"n":"Staci Holt","how":"E","d":"6/23/2026"},{"n":"Debra Ann Yee","how":"A","d":"8/20/2026"}]},{"p":"4500","seats":5,"people":[{"n":"Cindy L Forsythe","how":"E","d":"6/23/2026"},{"n":"Margarette Lorraine Huddleston","how":"A","d":"7/9/2026"}]},{"p":"4600","seats":31,"people":[{"n":"Jack Ryan Eichelberger","how":"A","d":"8/20/2026"},{"n":"Jacquie Beveridge","how":"E","d":"6/23/2026"},{"n":"Daniel John Lofy","how":"A","d":"8/20/2026"},{"n":"Christine Folgheraiter","how":"E","d":"6/23/2026"},{"n":"Sandra (Sandy) Davidson","how":"E","d":"6/23/2026"}]},{"p":"4700","seats":22,"people":[{"n":"David Clyde Crymes","how":"A","d":"7/9/2026"},{"n":"Julie Nowacki","how":"E","d":"6/23/2026"}]},{"p":"4800","seats":9,"people":[]},{"p":"4900","seats":15,"people":[]},{"p":"701","seats":8,"people":[{"n":"Don Galleton","how":"E","d":"6/23/2026"}]},{"p":"703","seats":2,"people":[]},{"p":"705","seats":11,"people":[{"n":"Pamela Jean Harris","how":"A","d":"8/20/2026"}]},{"p":"707","seats":4,"people":[{"n":"Jami Linn Sautner","how":"A","d":"8/20/2026"}]},{"p":"709","seats":8,"people":[]},{"p":"711","seats":20,"people":[{"n":"Claire K Lynn","how":"E","d":"6/23/2026"}]},{"p":"713","seats":6,"people":[]},{"p":"715","seats":9,"people":[]},{"p":"717","seats":15,"people":[{"n":"Janet VanderMeer","how":"E","d":"6/23/2026"}]},{"p":"719","seats":2,"people":[]},{"p":"721","seats":3,"people":[{"n":"Mel Parks","how":"E","d":"6/23/2026"},{"n":"Mary Pat Parks","how":"E","d":"6/23/2026"}]},{"p":"723","seats":13,"people":[{"n":"Terry Anderson","how":"E","d":"6/23/2026"},{"n":"Sydne Tucker-Vivian","how":"E","d":"6/23/2026"},{"n":"Erik Dean","how":"E","d":"6/23/2026"},{"n":"Bill Vivian","how":"E","d":"6/23/2026"},{"n":"Patricia Anderson","how":"E","d":"6/23/2026"}]},{"p":"725","seats":10,"people":[{"n":"Ken Welker","how":"E","d":"6/23/2026"},{"n":"Doug Macauley","how":"E","d":"6/23/2026"},{"n":"Bonnie Sano","how":"E","d":"6/23/2026"}]},{"p":"727","seats":9,"people":[{"n":"Cyndi Dudenhoefer","how":"E","d":"6/23/2026"}]},{"p":"729","seats":3,"people":[]},{"p":"731","seats":26,"people":[{"n":"Charles G Hibberd","how":"E","d":"6/23/2026"},{"n":"Bruce Lynn Gustafson","how":"A","d":"8/20/2026"},{"n":"Mary Hansen","how":"A","d":"8/20/2026"},{"n":"Grant R Johnson","how":"E","d":"6/23/2026"}]},{"p":"733","seats":31,"people":[{"n":"Victoria Krautsack","how":"E","d":"6/23/2026"},{"n":"Thomas S Welch","how":"A","d":"7/9/2026"}]},{"p":"737","seats":17,"people":[{"n":"David B Loveall","how":"A","d":"7/9/2026"},{"n":"Jeremy Sherer","how":"E","d":"6/23/2026"},{"n":"Jan Smith","how":"E","d":"6/23/2026"},{"n":"Angela Rajkovic","how":"E","d":"6/23/2026"},{"n":"Marian (Lela) Trope","how":"E","d":"6/23/2026"},{"n":"Edwin E Donovan","how":"E","d":"6/23/2026"},{"n":"Kasey Rajkovic","how":"E","d":"6/23/2026"}]},{"p":"739","seats":11,"people":[{"n":"Steven Nelson","how":"E","d":"6/23/2026"}]},{"p":"741","seats":5,"people":[{"n":"Sharon L Harmon","how":"E","d":"6/23/2026"}]},{"p":"743","seats":4,"people":[]},{"p":"747","seats":27,"people":[{"n":"Rayla Campbell","how":"E","d":"6/23/2026"},{"n":"Daniel Hemenway","how":"E","d":"6/23/2026"},{"n":"Joe Raade","how":"E","d":"6/23/2026"},{"n":"Marc Thielman","how":"E","d":"6/23/2026"},{"n":"Laura Hemenway","how":"E","d":"6/23/2026"},{"n":"Bobby Sayles","how":"E","d":"6/23/2026"},{"n":"Catheline Sayles","how":"E","d":"6/23/2026"}]},{"p":"751","seats":21,"people":[{"n":"Jeff Chase","how":"E","d":"6/23/2026"},{"n":"Heidi Chase","how":"E","d":"6/23/2026"},{"n":"Debbie Chase","how":"E","d":"6/23/2026"},{"n":"Dave Hyland","how":"E","d":"6/23/2026"}]},{"p":"753","seats":7,"people":[]},{"p":"755","seats":17,"people":[{"n":"John Large","how":"E","d":"6/23/2026"},{"n":"Loreen Large","how":"E","d":"6/23/2026"},{"n":"Scott E Whiteley","how":"E","d":"6/23/2026"},{"n":"Mary Stella Hucka","how":"A","d":"7/9/2026"}]},{"p":"757","seats":13,"people":[{"n":"Robin Green","how":"E","d":"6/23/2026"}]},{"p":"759","seats":14,"people":[{"n":"Mark Cosby","how":"E","d":"6/23/2026"}]},{"p":"765","seats":13,"people":[{"n":"Debra Craddock","how":"E","d":"6/23/2026"},{"n":"Fred Craddock","how":"E","d":"6/23/2026"}]}];
+const OFFICERS = [
+  ["Chair","Cindy Forsythe"],["Vice Chair","Grant Johnson"],["Treasurer","Leena Earnest"],["Secretary","Robin Green"],
+  ["PCP Chair","Paul Metzler"],["Credentials Chair","Mary Hucka"],["Newsletter Editor","Steven Schmunk"],["Webmaster","Bill Vivian"],["Events Chair",""]
+];
+const NEWS = [
+  {t:"Central Committee meets January 16 in Eugene",d:"December 2026",b:"Credentialing at 10:00, meeting at 10:30, Veterans Memorial Building. RSVP from the calendar.",real:true},
+  {t:"A news post from the committee",d:"Sample",b:"Officers post news from their phones. A post can carry a photo, a YouTube video or a document, and it goes out to Facebook and X at the same time."},
+  {t:"Welcome to our newest PCPs",d:"Sample",b:"When the PCP Chair records an appointment, a welcome post can go out with one tap, and the precinct page updates by itself."}
+];
+const EVENTS = {
+  cc0116:{t:"Central Committee meeting",start:"20270116T100000",end:"20270116T120000",where:"Veterans Memorial Building, 1626 Willamette St, Eugene, OR",d:"2027-01-16",note:"Credentialing at 10:00 AM, meeting at 10:30 AM.",cls:"red"},
+  ex0114:{t:"Executive Committee (usual 2nd Thursday)",start:"20270114T180000",end:"20270114T200000",where:"Location to be set",d:"2027-01-14",note:"Date placed on the usual 2nd Thursday. Time and place are placeholders."},
+  ex1210:{t:"Executive Committee (usual 2nd Thursday)",start:"20261210T180000",end:"20261210T200000",where:"Location to be set",d:"2026-12-10",note:"Date placed on the usual 2nd Thursday. Time and place are placeholders."},
+  ex0211:{t:"Executive Committee (usual 2nd Thursday)",start:"20270211T180000",end:"20270211T200000",where:"Location to be set",d:"2027-02-11",note:"Date placed on the usual 2nd Thursday. Time and place are placeholders."},
+  ex0311:{t:"Executive Committee (usual 2nd Thursday)",start:"20270311T180000",end:"20270311T200000",where:"Location to be set",d:"2027-03-11",note:"Date placed on the usual 2nd Thursday. Time and place are placeholders."}
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => n.toLocaleString("en-US");
+
+/* routing */
+let deskTab = "post";
+function go(p, tab){ if(tab) deskTab = tab; if(location.hash !== "#"+p) location.hash = p; else route(); }
+function route(){
+  const p = (location.hash || "#home").slice(1);
+  const id = document.getElementById("p-"+p) ? p : "home";
+  document.querySelectorAll(".page").forEach(e => e.classList.toggle("on", e.id === "p-"+id));
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.p === id));
+  if(id === "officers") showTab(deskTab);
+  document.getElementById("chat").classList.remove("open"); closeModal();
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+
+/* modal */
+function demoNote(html){ document.getElementById("mbody").innerHTML = "<p class='eyebrow'>How it works</p><p>"+html+"</p>"; document.getElementById("modal").classList.add("open"); }
+function closeModal(){ document.getElementById("modal").classList.remove("open"); }
+function donate(){ demoNote("On the committee's site this button opens its own Anedot donation page, the one it uses today. It's turned off in this demo so nobody gives money through a demo."); }
+
+/* news + officers */
+function newsCard(n){ return `<div class="card top"><h3>${esc(n.t)}</h3><p class="meta">${n.real?esc(n.d):'<span class="sample">Sample</span>'}</p><p>${esc(n.b)}</p>${n.real?'<a href="#calendar">See it on the calendar →</a>':''}</div>`; }
+document.getElementById("home-news").innerHTML = NEWS.map(newsCard).join("");
+document.getElementById("news-all").innerHTML = NEWS.map(newsCard).join("");
+document.getElementById("officers-grid").innerHTML = OFFICERS.map(([r,n]) =>
+  `<div class="card"><p class="eyebrow">${esc(r)}</p><h3>${n?esc(n):'<span class="sample">Open</span>'}</h3><p class="meta">${r==="Chair"?'<a href="mailto:Chair@LaneCountyGop.org">Chair@LaneCountyGop.org</a>':'Contact link set by the officer'}</p></div>`).join("");
+
+/* PCP page */
+const totalSeats = PCP.reduce((a,x)=>a+x.seats,0), totalFilled = PCP.reduce((a,x)=>a+x.people.length,0);
+let F = "all";
+function setF(b){ F = b.dataset.f; document.querySelectorAll(".filters .btn").forEach(x=>x.classList.toggle("on", x===b)); drawPCP(); }
+function drawPCP(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  let list = PCP.slice();
+  if(F==="none") list = list.filter(x=>!x.people.length);
+  if(F==="open") list.sort((a,b)=>(b.seats-b.people.length)-(a.seats-a.people.length));
+  else list.sort((a,b)=>+a.p - +b.p);
+  if(q) list = list.filter(x => x.p.includes(q) || x.people.some(p=>p.n.toLowerCase().includes(q)));
+  document.getElementById("pcpCount").textContent = `Showing ${list.length} of 66 precincts · ${fmt(totalFilled)} of ${fmt(totalSeats)} seats filled county-wide`;
+  document.getElementById("pgrid").innerHTML = list.map(x => {
+    const f = x.people.length, open = x.seats - f, pct = Math.round(100*f/x.seats);
+    const people = f ? `<ul>${x.people.map(p=>`<li>${esc(p.n)}${p.how==="A"?' <span class="ap" title="Appointed '+esc(p.d)+'">*</span>':''}</li>`).join("")}</ul>` : `<div class="none">No precinct committee person yet</div>`;
+    return `<div class="pc${open?'':' full'}"><span class="num">PRECINCT ${esc(x.p)}</span><h3>${open?fmt(open)+' open seat'+(open>1?'s':''):'All seats filled'}</h3>
+      <div class="bar"><i style="width:${pct}%"></i></div>${people}
+      <div class="foot"><span>${f} of ${x.seats} seats filled</span>${open?`<a href="#involved" onclick="pick('${x.p}')">Apply →</a>`:''}</div></div>`;
+  }).join("") || "<p>No precinct matches that.</p>";
+}
+function pick(p){ setTimeout(()=>{ const s=document.getElementById("a-pct"); s.value=p; openNote(); },50); }
+
+/* apply form */
+const sel = document.getElementById("a-pct");
+sel.innerHTML = '<option value="">Choose your precinct</option>' + PCP.slice().sort((a,b)=>+a.p - +b.p).map(x=>`<option value="${x.p}">${x.p}</option>`).join("");
+function openNote(){ const x = PCP.find(y=>y.p===sel.value); document.getElementById("a-open").textContent = x ? `Precinct ${x.p} has ${x.seats-x.people.length} open seat(s) out of ${x.seats}.` : ""; }
+sel.onchange = openNote;
+function applyPCP(e){ e.preventDefault(); const n = esc(document.getElementById("a-name").value), p = esc(sel.value);
+  document.getElementById("applybox").innerHTML = `<h3>Thank you, ${n}.</h3><p class="ok">Your application for precinct ${p} is in. A confirmation is on its way to your email, and the PCP Chair has been told. (Demo: nothing was sent.)</p><p>What happens next: the committee takes up appointments at its next meeting, and you'll hear back either way.</p>`; }
+
+/* calendar */
+let calY = 2027, calM = 0;
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+function calMove(d){ calM += d; if(calM<0){calM=11;calY--;} if(calM>11){calM=0;calY++;} drawCal(); }
+function drawCal(){
+  document.getElementById("calTitle").textContent = MONTHS[calM]+" "+calY;
+  const first = new Date(calY,calM,1).getDay(), days = new Date(calY,calM+1,0).getDate();
+  let h = ["S","M","T","W","T","F","S"].map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<first;i++) h += '<div class="d x"></div>';
+  for(let d=1; d<=days; d++){
+    const key = `${calY}-${String(calM+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const evs = Object.entries(EVENTS).filter(([k,e])=>e.d===key).map(([k,e])=>`<button class="ev ${e.cls||''}" onclick="showEv('${k}')">${esc(e.t)}</button>`).join("");
+    h += `<div class="d">${d}${evs}</div>`;
+  }
+  const cells = first + days; for(let i=cells; i%7; i++) h += '<div class="d x"></div>';
+  document.getElementById("cal").innerHTML = h;
+}
+function showEv(k){ const e = EVENTS[k];
+  document.getElementById("mbody").innerHTML = `<p class="eyebrow">Event</p><h3>${esc(e.t)}</h3><p>${esc(new Date(e.d+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}<br>${esc(e.where)}</p><p class="meta">${esc(e.note)}</p><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red sm" onclick="rsvp('${k}')">RSVP</button><button class="btn sm" onclick="ics('${k}')">Add to my calendar</button></p>`;
+  document.getElementById("modal").classList.add("open"); }
+function rsvp(k){ demoNote(`You're on the list for <b>${esc(EVENTS[k].t)}</b>. On the live site the officers see the head count, and you get a reminder the day before. (Demo: nothing was sent.)`); }
+function ics(k){ const e = EVENTS[k];
+  const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Baker County AI//Lane demo//EN","BEGIN:VEVENT","UID:"+k+"@lane-demo","DTSTAMP:20261211T000000Z",
+    "DTSTART;TZID=America/Los_Angeles:"+e.start,"DTEND;TZID=America/Los_Angeles:"+e.end,"SUMMARY:"+e.t,"LOCATION:"+e.where.replace(/,/g,"\\,"),"DESCRIPTION:"+e.note.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body],{type:"text/calendar"})); a.download = "lane-county-"+k+".ics"; a.click(); }
+
+/* officers' desk */
+let signedIn = false;
+function signIn(){ signedIn = true; const r = document.getElementById("s-role").value;
+  document.getElementById("signin").style.display = "none"; document.getElementById("desk").style.display = "block";
+  document.getElementById("who").textContent = `Signed in as the ${r} (demo). Each officer sees the tools for their office; in this demo every tab is open so you can look around.`;
+  document.getElementById("signbtn").textContent = r+" · Signed in"; showTab(deskTab); }
+function showTab(t){ if(!signedIn) return; deskTab = t;
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on", b.dataset.t===t));
+  document.querySelectorAll(".tab").forEach(x=>x.style.display = x.id==="t-"+t ? "block" : "none"); }
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
+function prev(){ const t = esc(document.getElementById("pt").value), b = esc(document.getElementById("pb").value);
+  document.getElementById("preview").innerHTML = `<div class="card"><p class="eyebrow">Website</p><b>${t}</b><p>${b}</p></div><div class="card"><p class="eyebrow">Facebook</p><b>Lane County Republicans</b><p>${t}. ${b}</p></div><div class="card"><p class="eyebrow">X</p><b>@LaneOregon</b><p>${(t+" "+b).slice(0,240)}${(t+b).length>240?"…":""}</p></div>`; }
+function appoint(btn){ btn.closest("tr").cells[4].innerHTML = "<b style='color:#2f6b3d'>Appointed (demo)</b>"; }
+document.getElementById("recruit").innerHTML = "<tr><th>Precinct</th><th class='n'>Open</th><th class='n'>Seats</th><th class='n'>Filled</th></tr>" +
+  PCP.slice().sort((a,b)=>(b.seats-b.people.length)-(a.seats-a.people.length)).slice(0,10).map(x=>`<tr><td>${x.p}</td><td class="n">${x.seats-x.people.length}</td><td class="n">${x.seats}</td><td class="n">${x.people.length}</td></tr>`).join("");
+const sample = PCP.flatMap(x=>x.people.map(p=>({n:p.n,p:x.p}))).slice(0,30);
+document.getElementById("checkin").innerHTML = sample.map((s,i)=>`<label style="display:block;padding:4px 0;border-bottom:1px dotted var(--line)"><input type="checkbox" onchange="quorum()"> ${esc(s.n)} <span class="meta">· ${s.p}</span></label>`).join("") + `<p class="meta">…and the other ${totalFilled-30} PCPs.</p>`;
+function quorum(){ const n = document.querySelectorAll("#checkin input:checked").length; document.getElementById("quorum").textContent = `${n} of ${totalFilled} PCPs checked in`; }
+
+/* GOPpy (demo answers from this page's data) */
+function toggleChat(){ document.getElementById("chat").classList.toggle("open"); }
+function say(t, me){ const p = document.createElement("p"); if(me) p.className="me"; p.innerHTML = t; const l = document.getElementById("log"); l.appendChild(p); l.scrollTop = l.scrollHeight; }
+function ask(q){ q = (q||"").trim(); if(!q) return; say(esc(q), true); const s = q.toLowerCase(); let a;
+  const m = s.match(/\b(\d{3,4})\b/), x = m && PCP.find(y=>y.p===m[1]);
+  if(x){ const f=x.people.length; a = f ? `Precinct ${x.p} has ${f} of ${x.seats} seats filled: ${x.people.map(p=>esc(p.n)).join(", ")}. ${x.seats-f} seats are open. <a href="#involved" onclick="pick('${x.p}')">Apply for one</a>.` : `Precinct ${x.p} has no PCP yet, and all ${x.seats} seats are open. <a href="#involved" onclick="pick('${x.p}')">You could be the first</a>.`; }
+  else if(m) a = `I don't have a precinct ${esc(m[1])}. Lane County's Republican precincts run from 701 to 4900; <a href="#pcp">see them all</a>.`;
+  else if(/meet|when|next/.test(s)) a = `The next Central Committee meeting is Saturday, January 16, 2027 at the Veterans Memorial Building, 1626 Willamette St, Eugene. Credentialing at 10:00, meeting at 10:30. <a href="#calendar">Calendar</a>`;
+  else if(/no pcp|empty|without/.test(s)) a = `${PCP.filter(y=>!y.people.length).length} precincts have no PCP: ${PCP.filter(y=>!y.people.length).map(y=>y.p).join(", ")}.`;
+  else if(/pcp|precinct|committee person|join|volunteer|become/.test(s)) a = `Find your precinct number on the Secretary of State's site, then fill out the one application on <a href="#involved">Get Involved</a>. Lane County has ${fmt(totalSeats-totalFilled)} open seats.`;
+  else if(/donat|give|money|contribut/.test(s)) a = `Donations go through the committee's Anedot page. The Donate button at the top opens it.`;
+  else if(/chair|officer|who runs/.test(s)) a = `The Chair is Cindy Forsythe. All the officers are on <a href="#about">About &amp; Officers</a>.`;
+  else if(/hour|office|address|phone/.test(s)) a = `The party office is at 35817 Highway 58, Pleasant Hill. Phone 458-215-8218.`;
+  else a = `In this demo I can answer about meetings, precincts, PCPs, officers and donations. On the live site I answer from everything the committee publishes.`;
+  setTimeout(()=>say(a), 250); }
+
+drawPCP(); drawCal(); prev(); route();
+</script>
+</body>
+</html>
