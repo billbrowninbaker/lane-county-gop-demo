@@ -37,6 +37,8 @@ h3{font-size:1.3rem;font-weight:700}
 .pill{border-radius:999px}
 .sample{display:inline-block;background:#fff4c2;color:#5a4500;border:1px solid #d8b93c;font:700 .7rem var(--sans);letter-spacing:.08em;padding:.15em .5em;border-radius:3px;vertical-align:middle;text-transform:uppercase}
 
+.prop{display:inline-block;background:#dfe9f7;color:#173a66;border:1px solid #5c86bd;font:700 .7rem var(--sans);letter-spacing:.08em;padding:.15em .5em;border-radius:3px;vertical-align:middle;text-transform:uppercase}
+
 /* demo banner: in the markup on purpose */
 #demo-banner{background:#fff4c2;color:#3d2f00;border-bottom:2px solid #d8b93c;font-size:.92rem;padding:.6em 0}
 #demo-banner .wrap{display:flex;gap:.8em;align-items:center;flex-wrap:wrap}
@@ -163,7 +165,7 @@ footer a{color:#fff}
 <body>
 
 <div id="demo-banner"><div class="wrap">
-  <span><b>DEMO.</b> Built by Baker County AI for the Lane County Republican Central Committee to show what its site could do. <b>This is not the committee's website.</b> Anything marked <span class="sample">Sample</span> is a placeholder, and nothing on this page sends or charges anything.</span>
+  <span><b>DEMO.</b> Built by Baker County AI for the Lane County Republican Central Committee to show what its site could do. <b>This is not the committee's website.</b> Anything marked <span class="sample">Sample</span> is a placeholder. Anything marked <span class="prop">Proposed</span> is an idea for Lane County that Baker County's site does not have today. Nothing on this page sends or charges anything.</span>
 </div></div>
 
 <header class="site">
@@ -197,7 +199,7 @@ footer a{color:#fff}
   <div class="hero"><div class="wrap">
     <p class="eyebrow" style="color:#ffb3bf">Lane County Republican Central Committee</p>
     <h1>Lane County has 1,118 Republican precinct seats. 1,000 of them are empty.</h1>
-    <p>Find your precinct, see who already serves it, and fill an open seat. It takes one form.</p>
+    <p>Find your precinct, see who already serves it, and fill an open seat.</p>
     <div class="row">
       <a class="btn red" href="#pcp">Find your precinct</a>
       <a class="btn ghost" href="#involved">Become a precinct committee person</a>
@@ -210,7 +212,7 @@ footer a{color:#fff}
       <div><b class="red">1,000</b><span>open seats</span></div>
       <div><b class="red">19 of 66</b><span>precincts with no PCP at all</span></div>
     </div>
-    <p class="meta" style="margin-top:8px">Source: Lane County Clerk, Precinct Committee Person Report DP-012, Republican, November 30, 2026. On the live site this refreshes from the county's report, so nobody types it in.</p>
+    <p class="meta" style="margin-top:8px">Source: Lane County Clerk, Precinct Committee Person Report DP-012, Republican, November 30, 2026. On a live site, officers update the roster as seats are filled.</p>
   </div>
 
   <section><div class="wrap grid2">
@@ -222,6 +224,7 @@ footer a{color:#fff}
         <button class="btn red sm" onclick="rsvp('cc0116')">RSVP</button>
         <button class="btn sm" onclick="ics('cc0116')">Add to my calendar</button>
       </div>
+      <p class="meta" style="margin-bottom:0">RSVP <span class="prop">Proposed</span></p>
     </div>
     <div class="card top">
       <p class="eyebrow">From the Chair <span class="sample">Sample</span></p>
@@ -276,7 +279,7 @@ footer a{color:#fff}
     <button class="btn sm" onclick="calMove(1)" aria-label="Next month">→</button>
   </div>
   <div class="cal" id="cal"></div>
-  <p class="meta">Executive Committee dates are placed on the 2nd Thursday, which the committee's site says is usual. The January 16 Central Committee meeting is from the committee's own site. Click any event to RSVP or add it to your phone's calendar.</p>
+  <p class="meta">Executive Committee dates are placed on the 2nd Thursday, which the committee's site says is usual. The January 16 Central Committee meeting is from the committee's own site. Click any event to add it to your phone's calendar or RSVP. RSVP <span class="prop">Proposed</span></p>
 </div></section></div>
 
 <!-- GET INVOLVED -->
@@ -287,11 +290,11 @@ footer a{color:#fff}
     <div>
       <div class="card" style="margin-bottom:14px"><h3>1. Find your precinct number</h3><p>It's on your voter record. <a href="https://sos.oregon.gov/voting/Pages/myvote.aspx" target="_blank" rel="noopener">Look it up on the Secretary of State's site →</a></p></div>
       <div class="card" style="margin-bottom:14px"><h3>2. Fill out one form</h3><p>One application, the current one. No choosing between a 2019 form and a 2026 form.</p></div>
-      <div class="card" style="margin-bottom:14px"><h3>3. Get an answer</h3><p>You get a confirmation email right away. The PCP Chair is told the same minute, and your application shows on the officers' roster until it's approved.</p></div>
+      <div class="card" style="margin-bottom:14px"><h3>3. Get an answer <span class="prop">Proposed</span></h3><p>You would get a confirmation email, the PCP Chair would be told, and your application would wait on the officers' roster until the committee acts on it.</p></div>
       <div class="card"><h3>What the job involves</h3><p><span class="sample">Sample</span> The committee's own description of PCP duties goes here, with its handbooks linked below it.</p></div>
     </div>
     <div class="card top" id="applybox">
-      <h3>Apply for an open seat</h3>
+      <h3>Apply for an open seat <span class="prop">Proposed</span></h3>
       <form onsubmit="applyPCP(event)">
         <label class="f" for="a-name">Your name</label><input class="f" id="a-name" required>
         <label class="f" for="a-email">Email</label><input class="f" id="a-email" type="email" required>
@@ -344,7 +347,7 @@ footer a{color:#fff}
     </div>
     <div class="card top">
       <h3>Send a message</h3>
-      <form onsubmit="event.preventDefault();this.outerHTML='<p class=ok>Thanks. On the live site this goes to the officer who handles that topic and you get a copy. (Demo: nothing was sent.)</p>'">
+      <form onsubmit="event.preventDefault();this.outerHTML='<p class=ok>Thanks. On a live site this goes to the committee. (Demo: nothing was sent.)</p>'">
         <label class="f" for="c-n">Name</label><input class="f" id="c-n" required>
         <label class="f" for="c-e">Email</label><input class="f" id="c-e" type="email" required>
         <label class="f" for="c-t">Topic</label>
@@ -397,11 +400,11 @@ footer a{color:#fff}
 
     <div class="tab" id="t-roster">
       <h2>PCP roster</h2>
-      <p>The PCP Chair's working list. Applications land here, appointments are recorded with the date, and the public precinct page updates by itself.</p>
+      <p>The PCP Chair's working list. Appointments are recorded here, and the public precinct page shows them. Online applications landing here: <span class="prop">Proposed</span></p>
       <div class="grid3" style="margin-bottom:16px">
         <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--red)">1,000</b><br>open seats</div>
         <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--navy)">23</b><br>appointed since May</div>
-        <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--navy)">2</b><br>applications waiting <span class="sample">Sample</span></div>
+        <div class="card"><b style="font:800 1.8rem var(--serif);color:var(--navy)">2</b><br>applications waiting <span class="sample">Sample</span> <span class="prop">Proposed</span></div>
       </div>
       <table>
         <tr><th>Applicant</th><th>Precinct</th><th>Open seats there</th><th>Received</th><th></th></tr>
@@ -419,25 +422,25 @@ footer a{color:#fff}
         <div class="card">
           <h3>Agenda <span class="sample">Sample</span></h3>
           <ol><li>Call to order, credentials report</li><li>Approve minutes of the last meeting</li><li>Treasurer's report</li><li>PCP appointments</li><li>Old business</li><li>New business</li></ol>
-          <p><button class="btn sm" onclick="demoNote('The agenda is posted to members and the calendar entry with one tap.')">Send to members</button></p>
+          <p><button class="btn sm" onclick="demoNote('In this demo nothing is sent. On a live site the agenda is kept with the meeting.')">Send to members</button></p>
         </div>
         <div class="card">
           <h3>Check-in</h3>
-          <p>At the door, PCPs check in on a phone or tablet. The quorum count and the attendance record build themselves.</p>
+          <p>The Secretary records who attended. A running count toward quorum as people check in: <span class="prop">Proposed</span></p>
           <p id="quorum" style="font-weight:700"></p>
           <div id="checkin" style="max-height:260px;overflow:auto"></div>
         </div>
       </div>
       <div class="card" style="margin-top:16px">
         <h3>Minutes</h3>
-        <p>The Secretary writes the minutes here, or photographs the sign-in sheet and handwritten notes. Once approved, they're posted under About &amp; Officers with the date.</p>
+        <p>The Secretary keeps the minutes here, and can print a sign-in sheet and read it back in from a photo. Once approved, they can be posted under About &amp; Officers with the date.</p>
         <textarea class="f" placeholder="Minutes of the January 16, 2027 Central Committee meeting…"></textarea>
       </div>
     </div>
 
     <div class="tab" id="t-treasurer">
       <h2>Treasurer's books <span class="sample">Sample numbers</span></h2>
-      <p>Money in and money out, each with a date and a category, a running balance, and a report the Treasurer can print for the meeting. Contributions are tracked by donor against Oregon's limits starting in 2027. This is the rule as written; confirm the details with the Secretary of State.</p>
+      <p>Money in and money out, each with a date and a category, a running balance, and a report the Treasurer can print for the meeting. Contributions are tracked by donor against Oregon's limits starting in 2027. Confirm the details with your treasurer or the Secretary of State.</p>
       <table>
         <tr><th>Date</th><th>Description</th><th>Category</th><th class="n">In</th><th class="n">Out</th><th class="n">Balance</th></tr>
         <tr><td>Nov 1</td><td>Opening balance</td><td></td><td></td><td></td><td class="n">$1,000.00</td></tr>
@@ -457,11 +460,11 @@ footer a{color:#fff}
     <div>
       <b style="font:800 1.3rem var(--serif)">Lane County Republicans</b><br>
       P.O. Box 757, Pleasant Hill, OR 97455 · 458-215-8218<br>
-      <span class="paidfor">Paid for by the Lane County Republican Central Committee</span><br>
-      <span style="font-size:.88rem">Oregon requires that "paid for by" line on committee communications. The live site prints it on every page, the Donate page included. Confirm the exact wording with your treasurer.</span>
+      <span class="paidfor"><span class="sample">Sample</span> Paid for by [committee name]</span><br>
+      <span style="font-size:.88rem">A live site can carry the committee's "paid for by" line on every page. Your treasurer or attorney decides where it is needed and how it reads.</span>
     </div>
     <div>
-      <p><b>Demo</b> built for Cindy Forsythe, Chair, December 2026.<br>Website by Baker County AI, a d/b/a of Kriisko Studios. The same system runs the Baker County Republican Central Committee's site.</p>
+      <p><b>Demo</b> built for Cindy Forsythe, Chair, December 2026.<br>Website by Baker County AI, a d/b/a of Kriisko Studios. Baker County AI also runs the Baker County Republican Central Committee's site. Items marked Proposed are not on it today.</p>
     </div>
   </div>
 </div></footer>
@@ -490,7 +493,7 @@ const OFFICERS = [
 const NEWS = [
   {t:"Central Committee meets January 16 in Eugene",d:"December 2026",b:"Credentialing at 10:00, meeting at 10:30, Veterans Memorial Building. RSVP from the calendar.",real:true},
   {t:"A news post from the committee",d:"Sample",b:"Officers post news from their phones. A post can carry a photo, a YouTube video or a document, and it goes out to Facebook and X at the same time."},
-  {t:"Welcome to our newest PCPs",d:"Sample",b:"When the PCP Chair records an appointment, a welcome post can go out with one tap, and the precinct page updates by itself."}
+  {t:"Welcome to our newest PCPs",d:"Sample",b:"When the PCP Chair records an appointment, the precinct page shows it, and an officer can post a welcome."}
 ];
 const EVENTS = {
   cc0116:{t:"Central Committee meeting",start:"20270116T100000",end:"20270116T120000",where:"Veterans Memorial Building, 1626 Willamette St, Eugene, OR",d:"2027-01-16",note:"Credentialing at 10:00 AM, meeting at 10:30 AM.",cls:"red"},
@@ -556,7 +559,7 @@ sel.innerHTML = '<option value="">Choose your precinct</option>' + PCP.slice().s
 function openNote(){ const x = PCP.find(y=>y.p===sel.value); document.getElementById("a-open").textContent = x ? `Precinct ${x.p} has ${x.seats-x.people.length} open seat(s) out of ${x.seats}.` : ""; }
 sel.onchange = openNote;
 function applyPCP(e){ e.preventDefault(); const n = esc(document.getElementById("a-name").value), p = esc(sel.value);
-  document.getElementById("applybox").innerHTML = `<h3>Thank you, ${n}.</h3><p class="ok">Your application for precinct ${p} is in. A confirmation is on its way to your email, and the PCP Chair has been told. (Demo: nothing was sent.)</p><p>What happens next: the committee takes up appointments at its next meeting, and you'll hear back either way.</p>`; }
+  document.getElementById("applybox").innerHTML = `<h3>Thank you, ${n}.</h3><p class="ok">Your application for precinct ${p} is in. You would get a confirmation by email, and the PCP Chair would be told. Online applications are proposed for Lane; Baker County's site does not have them today. (Demo: nothing was sent.)</p><p>What happens next: the committee takes up appointments at its next meeting, and you'll hear back either way.</p>`; }
 
 /* calendar */
 let calY = 2027, calM = 0;
@@ -578,7 +581,7 @@ function drawCal(){
 function showEv(k){ const e = EVENTS[k];
   document.getElementById("mbody").innerHTML = `<p class="eyebrow">Event</p><h3>${esc(e.t)}</h3><p>${esc(new Date(e.d+"T12:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric",year:"numeric"}))}<br>${esc(e.where)}</p><p class="meta">${esc(e.note)}</p><p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red sm" onclick="rsvp('${k}')">RSVP</button><button class="btn sm" onclick="ics('${k}')">Add to my calendar</button></p>`;
   document.getElementById("modal").classList.add("open"); }
-function rsvp(k){ demoNote(`You're on the list for <b>${esc(EVENTS[k].t)}</b>. On the live site the officers see the head count, and you get a reminder the day before. (Demo: nothing was sent.)`); }
+function rsvp(k){ demoNote(`You're on the list for <b>${esc(EVENTS[k].t)}</b>. The officers would see the head count. RSVP is proposed for Lane; Baker County's site does not have it today. (Demo: nothing was sent.)`); }
 function ics(k){ const e = EVENTS[k];
   const body = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Baker County AI//Lane demo//EN","BEGIN:VEVENT","UID:"+k+"@lane-demo","DTSTAMP:20261211T000000Z",
     "DTSTART;TZID=America/Los_Angeles:"+e.start,"DTEND;TZID=America/Los_Angeles:"+e.end,"SUMMARY:"+e.t,"LOCATION:"+e.where.replace(/,/g,"\\,"),"DESCRIPTION:"+e.note.replace(/,/g,"\\,"),"END:VEVENT","END:VCALENDAR"].join("\r\n");
